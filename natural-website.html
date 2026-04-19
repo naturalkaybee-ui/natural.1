@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Natural — Wear the Earth's Spirit</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#F5F0E8;--bark:#2C2218;--moss:#3D5A3E;--clay:#C17B50;--sand:#D4B896;--fog:#EAE4DA;
+  --serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--bark);font-family:var(--sans);overflow-x:hidden;cursor:none}
+
+.cursor{position:fixed;width:10px;height:10px;background:var(--bark);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .15s,background .2s,width .2s,height .2s}
+.cursor-ring{position:fixed;width:38px;height:38px;border:1px solid var(--bark);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.cursor.big{width:50px;height:50px;background:var(--clay);mix-blend-mode:multiply}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.4rem 3rem;background:transparent;mix-blend-mode:multiply;transition:background .4s}
+nav.scrolled{background:var(--cream);mix-blend-mode:normal;box-shadow:0 1px 0 rgba(44,34,24,.08)}
+.nav-logo{font-family:var(--serif);font-size:1.5rem;font-weight:900;letter-spacing:-.02em;color:var(--bark);text-decoration:none;font-style:italic}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--bark);text-decoration:none;opacity:.65;transition:opacity .2s}
+.nav-links a:hover{opacity:1}
+.nav-cart{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--bark);padding:.5rem 1.2rem;border-radius:2rem;cursor:pointer;transition:background .2s,color .2s;color:var(--bark);background:transparent}
+.nav-cart:hover{background:var(--bark);color:var(--cream)}
+
+.hero{height:100vh;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;position:relative}
+.hero-left{display:flex;flex-direction:column;justify-content:flex-end;padding:8rem 3rem 5rem;position:relative;z-index:2}
+.hero-eyebrow{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--clay);margin-bottom:1.5rem;opacity:0;animation:fadeUp .8s .2s forwards}
+.hero-title{font-family:var(--serif);font-size:clamp(4rem,7vw,6.5rem);line-height:.95;font-weight:900;margin-bottom:2rem;opacity:0;animation:fadeUp .9s .4s forwards}
+.hero-title em{font-style:italic;color:var(--moss)}
+.hero-sub{font-size:1rem;line-height:1.7;color:var(--bark);opacity:0;max-width:360px;animation:fadeUp .8s .6s forwards;font-weight:300}
+.hero-cta-row{display:flex;align-items:center;gap:2rem;margin-top:2.5rem;opacity:0;animation:fadeUp .8s .8s forwards}
+.btn-primary{background:var(--bark);color:var(--cream);padding:.9rem 2.2rem;border:none;border-radius:2rem;font-family:var(--sans);font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .2s,transform .2s}
+.btn-primary:hover{background:var(--moss);transform:translateY(-2px)}
+.scroll-hint{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--bark);opacity:.4;display:flex;align-items:center;gap:.5rem}
+.scroll-line{width:40px;height:1px;background:var(--bark);opacity:.3}
+.hero-right{position:relative;overflow:hidden}
+.hero-img-block{width:100%;height:100%;background:linear-gradient(145deg,var(--sand) 0%,var(--fog) 40%,var(--moss) 100%);display:flex;align-items:center;justify-content:center;opacity:0;animation:fadeIn 1.2s .3s forwards}
+.hero-shoe-art{position:absolute;width:80%;max-width:480px;left:50%;top:50%;transform:translate(-45%,-50%) rotate(-8deg);animation:float 6s ease-in-out infinite}
+.shoe-svg{width:100%;filter:drop-shadow(0 40px 60px rgba(44,34,24,.25))}
+.hero-tag{position:absolute;top:30%;right:8%;background:var(--cream);border-radius:1rem;padding:1rem 1.5rem;font-size:.75rem;letter-spacing:.08em;opacity:0;animation:fadeIn 1s 1.2s forwards;box-shadow:0 8px 32px rgba(44,34,24,.1)}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.03;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:200px 200px}
+
+.ticker{background:var(--bark);color:var(--cream);padding:.6rem 0;overflow:hidden;white-space:nowrap}
+.ticker-track{display:inline-flex;animation:ticker 22s linear infinite}
+.ticker-item{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;padding:0 3rem;opacity:.8}
+.ticker-item span{color:var(--clay);margin-left:.5rem}
+
+section{padding:6rem 3rem}
+.section-label{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--clay);margin-bottom:.75rem}
+.section-title{font-family:var(--serif);font-size:clamp(2.2rem,4vw,3.5rem);line-height:1.05;font-weight:900;margin-bottom:1rem}
+
+.categories{background:var(--fog)}
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:3rem}
+.cat-card{border-radius:1.2rem;overflow:hidden;cursor:pointer;position:relative;aspect-ratio:3/4;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.cat-card:hover{transform:translateY(-8px)}
+.cat-card:nth-child(2){margin-top:3rem}
+.cat-card:nth-child(4){margin-top:-2rem}
+.cat-bg{position:absolute;inset:0;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.cat-card:hover .cat-bg{transform:scale(1.05)}
+.c1{background:linear-gradient(160deg,var(--moss) 0%,#2a4028 100%)}
+.c2{background:linear-gradient(160deg,var(--sand) 0%,var(--clay) 100%)}
+.c3{background:linear-gradient(160deg,var(--bark) 0%,#1a0f08 100%)}
+.c4{background:linear-gradient(160deg,#8B7355 0%,var(--fog) 100%)}
+.cat-inner{position:relative;z-index:2;padding:2rem 1.5rem;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.cat-name{font-family:var(--serif);font-size:1.6rem;font-weight:700;color:var(--cream);line-height:1.1;margin-bottom:.5rem}
+.cat-count{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(245,240,232,.55)}
+.cat-arrow{position:absolute;top:1.5rem;right:1.5rem;width:36px;height:36px;background:rgba(245,240,232,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--cream);font-size:1rem;transition:background .2s,transform .2s}
+.cat-card:hover .cat-arrow{background:var(--cream);color:var(--bark);transform:rotate(45deg)}
+.cat-icon{width:60%;margin:0 auto 1rem;opacity:.18;display:block}
+
+.products .section-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:3rem}
+.filter-row{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:.75rem}
+.filter-btn{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(44,34,24,.2);padding:.4rem 1rem;border-radius:2rem;cursor:pointer;background:transparent;color:var(--bark);transition:all .2s}
+.filter-btn.active,.filter-btn:hover{background:var(--bark);color:var(--cream);border-color:var(--bark)}
+.view-all-link{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--clay);text-decoration:none;border-bottom:1px solid var(--clay);padding-bottom:.1rem}
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.prod-card{cursor:pointer;position:relative}
+.prod-img{border-radius:1rem;overflow:hidden;position:relative;aspect-ratio:4/5;background:var(--fog);margin-bottom:1rem;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.prod-card:hover .prod-img{transform:translateY(-4px)}
+.prod-bg{width:100%;height:100%;display:flex;align-items:center;justify-content:center;transition:transform .5s}
+.prod-card:hover .prod-bg{transform:scale(1.06)}
+.p1{background:linear-gradient(135deg,#C9B99A 0%,#8B7355 100%)}
+.p2{background:linear-gradient(135deg,var(--moss) 0%,#1e3a1f 100%)}
+.p3{background:linear-gradient(135deg,var(--bark) 0%,#4a3522 100%)}
+.p4{background:linear-gradient(135deg,var(--clay) 0%,#8B4513 100%)}
+.p5{background:linear-gradient(135deg,#7B9E87 0%,#3D5A3E 100%)}
+.p6{background:linear-gradient(135deg,#D4B896 0%,#C17B50 100%)}
+.prod-badge{position:absolute;top:1rem;left:1rem;background:var(--bark);color:var(--cream);font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;padding:.3rem .8rem;border-radius:2rem}
+.prod-badge.new{background:var(--moss)}
+.prod-badge.sale{background:var(--clay)}
+.prod-quick{position:absolute;bottom:1rem;left:50%;transform:translateX(-50%) translateY(12px);white-space:nowrap;background:var(--cream);color:var(--bark);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:.5rem 1.2rem;border-radius:2rem;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none}
+.prod-card:hover .prod-quick{opacity:1;transform:translateX(-50%) translateY(0)}
+.prod-name{font-family:var(--serif);font-size:1.1rem;font-weight:700;margin-bottom:.25rem}
+.prod-type{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--clay);margin-bottom:.5rem}
+.prod-price{display:flex;align-items:center;gap:.75rem}
+.price-now{font-size:1rem;font-weight:500}
+.price-old{font-size:.85rem;color:rgba(44,34,24,.35);text-decoration:line-through}
+.prod-colors{display:flex;gap:.4rem;margin-top:.5rem}
+.dot{width:12px;height:12px;border-radius:50%;border:1.5px solid rgba(44,34,24,.12);cursor:pointer}
+
+.feature-strip{background:var(--bark);color:var(--cream)}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:3rem}
+.feat-item{padding:3rem 2.5rem;border-right:1px solid rgba(245,240,232,.1)}
+.feat-item:last-child{border:none}
+.feat-num{font-family:var(--serif);font-size:3.5rem;font-weight:900;color:var(--clay);line-height:1;margin-bottom:.75rem;font-style:italic}
+.feat-title{font-size:.95rem;font-weight:500;margin-bottom:.5rem}
+.feat-desc{font-size:.82rem;line-height:1.7;opacity:.5;font-weight:300}
+
+.story{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+.story-visual{border-radius:2rem;overflow:hidden;position:relative;aspect-ratio:4/5;background:linear-gradient(135deg,var(--moss) 0%,var(--bark) 100%)}
+.story-overlay{position:absolute;inset:0;display:flex;align-items:flex-end;padding:2.5rem}
+.story-quote{font-family:var(--serif);font-size:1.5rem;font-style:italic;color:var(--cream);line-height:1.3;border-left:2px solid var(--clay);padding-left:1.2rem}
+.story-text{font-size:.95rem;line-height:1.85;color:var(--bark);opacity:.7;margin-top:1.5rem;font-weight:300}
+.story-stats{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2.5rem}
+.stat-box{padding:1.5rem;background:var(--fog);border-radius:1rem}
+.stat-num{font-family:var(--serif);font-size:2.5rem;font-weight:900;color:var(--moss);font-style:italic}
+.stat-label{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;opacity:.55;margin-top:.25rem}
+
+.testimonials{background:var(--fog)}
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+.test-card{background:var(--cream);border-radius:1.2rem;padding:2rem}
+.stars{color:var(--clay);font-size:.9rem;letter-spacing:.1em;margin-bottom:1rem}
+.test-text{font-family:var(--serif);font-size:1rem;font-style:italic;line-height:1.65;margin-bottom:1.5rem}
+.test-author{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;opacity:.5}
+
+.newsletter{background:var(--bark);color:var(--cream);text-align:center;padding:5rem 3rem}
+.nl-title{font-family:var(--serif);font-size:clamp(2rem,4vw,3.2rem);font-weight:900;font-style:italic;margin-bottom:.75rem}
+.nl-sub{font-size:.9rem;opacity:.5;margin-bottom:2.5rem;font-weight:300}
+.nl-form{display:flex;gap:0;max-width:440px;margin:0 auto;border-radius:2rem;overflow:hidden;background:rgba(245,240,232,.08);border:1px solid rgba(245,240,232,.15)}
+.nl-input{flex:1;background:transparent;border:none;padding:1rem 1.5rem;font-family:var(--sans);font-size:.85rem;color:var(--cream);outline:none}
+.nl-input::placeholder{color:rgba(245,240,232,.35)}
+.nl-btn{background:var(--clay);border:none;padding:.8rem 1.5rem;font-family:var(--sans);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--cream);cursor:pointer;border-radius:0 2rem 2rem 0;transition:background .2s}
+.nl-btn:hover{background:var(--moss)}
+
+footer{background:#1a0f08;color:var(--cream);padding:4rem 3rem 2rem}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.foot-brand{font-family:var(--serif);font-size:2rem;font-weight:900;font-style:italic;margin-bottom:1rem}
+.foot-tagline{font-size:.82rem;opacity:.4;line-height:1.7;font-weight:300}
+.foot-heading{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;opacity:.4;margin-bottom:1.2rem}
+.foot-links{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.foot-links a{font-size:.85rem;opacity:.55;text-decoration:none;color:var(--cream);transition:opacity .2s}
+.foot-links a:hover{opacity:1}
+.foot-bottom{border-top:1px solid rgba(245,240,232,.08);padding-top:1.5rem;display:flex;justify-content:space-between;font-size:.72rem;opacity:.3;letter-spacing:.06em}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes float{0%,100%{transform:translate(-45%,-50%) rotate(-8deg)}50%{transform:translate(-45%,-54%) rotate(-6deg)}}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;height:auto}
+  .hero-right{height:60vw}
+  .hero-left{padding:7rem 1.5rem 3rem}
+  nav{padding:1.2rem 1.5rem}
+  .nav-links{display:none}
+  .cat-grid{grid-template-columns:repeat(2,1fr)}
+  .cat-card:nth-child(2){margin-top:0}
+  .cat-card:nth-child(4){margin-top:0}
+  .prod-grid{grid-template-columns:repeat(2,1fr)}
+  .feat-grid{grid-template-columns:1fr}
+  .feat-item{border-right:none;border-bottom:1px solid rgba(245,240,232,.1)}
+  .story{grid-template-columns:1fr;gap:2rem}
+  .test-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  section{padding:4rem 1.5rem}
+}
+@media(max-width:600px){
+  .prod-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .products .section-header{flex-direction:column;align-items:flex-start;gap:1rem}
+}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav id="mainNav">
+  <a class="nav-logo" href="#">Natural</a>
+  <ul class="nav-links">
+    <li><a href="#">Collection</a></li>
+    <li><a href="#">Sport</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#">Journal</a></li>
+  </ul>
+  <button class="nav-cart">Cart (0)</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">New Season · 2026 Collection</p>
+    <h1 class="hero-title">Wear the<br><em>Earth's</em><br>spirit.</h1>
+    <p class="hero-sub">Natural is a movement — clothing and footwear rooted in the land, made to move with you through every terrain and every day.</p>
+    <div class="hero-cta-row">
+      <button class="btn-primary">Shop collection</button>
+      <span class="scroll-hint"><span class="scroll-line"></span>Scroll</span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-block">
+      <div class="hero-shoe-art">
+        <svg class="shoe-svg" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="200" cy="195" rx="185" ry="18" fill="rgba(44,34,24,.15)"/>
+          <path d="M40 180 Q60 195 200 195 Q340 195 360 180 Q370 165 350 158 L240 155 Q200 168 160 155 L50 158 Q30 165 40 180Z" fill="#2C2218"/>
+          <path d="M50 158 Q80 100 160 85 Q200 80 240 88 L350 110 L360 145 Q340 158 240 155 Q200 168 160 155 Z" fill="#C17B50"/>
+          <path d="M50 158 Q45 130 80 110 Q110 95 160 85 Q140 120 140 155Z" fill="#A0623A"/>
+          <path d="M160 85 Q200 80 240 88 L260 130 Q220 125 180 128 Q155 125 145 130Z" fill="#D4956E"/>
+          <line x1="160" y1="95" x2="235" y2="93" stroke="#F5F0E8" stroke-width="1.5" stroke-linecap="round" opacity=".7"/>
+          <line x1="158" y1="105" x2="238" y2="102" stroke="#F5F0E8" stroke-width="1.5" stroke-linecap="round" opacity=".7"/>
+          <line x1="155" y1="116" x2="242" y2="112" stroke="#F5F0E8" stroke-width="1.5" stroke-linecap="round" opacity=".5"/>
+          <path d="M310 110 Q340 115 350 135 Q352 148 340 155 L295 152 Z" fill="#8B4513"/>
+          <path d="M90 125 Q130 100 175 92" stroke="rgba(245,240,232,.3)" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <text x="205" y="140" font-family="Georgia,serif" font-size="28" font-weight="900" font-style="italic" fill="rgba(44,34,24,.3)" text-anchor="middle">N</text>
+        </svg>
+      </div>
+      <div class="hero-tag">
+        <span style="font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:#C17B50">Best seller</span>
+        <strong style="font-family:'Playfair Display',serif;font-size:1.1rem;display:block;margin:.2rem 0">Terra Runner</strong>
+        <span style="font-size:.85rem">R 2,499</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item">Natural Collection <span>✦</span></span>
+    <span class="ticker-item">Free shipping over R800 <span>✦</span></span>
+    <span class="ticker-item">Sustainably crafted <span>✦</span></span>
+    <span class="ticker-item">Sport &amp; Lifestyle <span>✦</span></span>
+    <span class="ticker-item">New season arrivals <span>✦</span></span>
+    <span class="ticker-item">Natural Collection <span>✦</span></span>
+    <span class="ticker-item">Free shipping over R800 <span>✦</span></span>
+    <span class="ticker-item">Sustainably crafted <span>✦</span></span>
+    <span class="ticker-item">Sport &amp; Lifestyle <span>✦</span></span>
+    <span class="ticker-item">New season arrivals <span>✦</span></span>
+  </div>
+</div>
+
+<section class="categories">
+  <p class="section-label">Shop by category</p>
+  <h2 class="section-title">Find your <em style="font-family:'Playfair Display',serif">natural</em> fit.</h2>
+  <div class="cat-grid">
+    <div class="cat-card">
+      <div class="cat-bg c1"></div>
+      <div class="cat-inner">
+        <svg class="cat-icon" viewBox="0 0 80 50" fill="none"><path d="M8 40 Q15 45 40 45 Q65 45 72 40 Q76 35 70 32 L52 30 Q40 38 28 30 L10 32 Q4 35 8 40Z" fill="rgba(245,240,232,.4)"/><path d="M10 32 Q16 18 28 14 Q34 12 40 13 L52 16 L70 26 Q62 32 52 30 Q40 38 28 30Z" fill="rgba(245,240,232,.6)"/></svg>
+        <span class="cat-arrow">→</span>
+        <h3 class="cat-name">Shoes &amp;<br>Sneakers</h3>
+        <p class="cat-count">24 styles</p>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-bg c2"></div>
+      <div class="cat-inner">
+        <svg class="cat-icon" viewBox="0 0 80 90" fill="none"><path d="M20 20 L30 10 L40 14 L50 10 L60 20 L65 50 L65 85 L15 85 L15 50Z" fill="rgba(245,240,232,.5)"/><path d="M15 50 L5 25 L20 20" stroke="rgba(245,240,232,.5)" stroke-width="2" fill="none"/><path d="M65 50 L75 25 L60 20" stroke="rgba(245,240,232,.5)" stroke-width="2" fill="none"/><rect x="25" y="48" width="30" height="3" rx="1" fill="rgba(245,240,232,.3)"/></svg>
+        <span class="cat-arrow">→</span>
+        <h3 class="cat-name">Hoodies &amp;<br>Sweats</h3>
+        <p class="cat-count">18 styles</p>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-bg c3"></div>
+      <div class="cat-inner">
+        <svg class="cat-icon" viewBox="0 0 80 90" fill="none"><path d="M15 20 L10 18 L5 35 L20 40 L20 85 L60 85 L60 40 L75 35 L70 18 L65 20 L55 10 L40 15 L25 10Z" fill="rgba(245,240,232,.4)"/><path d="M40 15 L40 85" stroke="rgba(245,240,232,.15)" stroke-width="1.5"/></svg>
+        <span class="cat-arrow">→</span>
+        <h3 class="cat-name">Jackets &amp;<br>Outerwear</h3>
+        <p class="cat-count">12 styles</p>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-bg c4"></div>
+      <div class="cat-inner">
+        <svg class="cat-icon" viewBox="0 0 80 80" fill="none"><path d="M20 10 L60 10 L65 30 L55 85 L25 85 L15 30Z" fill="rgba(44,34,24,.35)"/><path d="M20 10 L60 10" stroke="rgba(44,34,24,.4)" stroke-width="3" stroke-linecap="round"/><rect x="28" y="45" width="24" height="2.5" rx="1" fill="rgba(44,34,24,.25)"/></svg>
+        <span class="cat-arrow">→</span>
+        <h3 class="cat-name">T-Shirts &amp;<br>Tops</h3>
+        <p class="cat-count">32 styles</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="products" style="background:var(--cream)">
+  <div class="section-header">
+    <div>
+      <p class="section-label">Featured pieces</p>
+      <h2 class="section-title">This season's <em style="font-family:'Playfair Display',serif">essentials.</em></h2>
+      <div class="filter-row">
+        <button class="filter-btn active">All</button>
+        <button class="filter-btn">Shoes</button>
+        <button class="filter-btn">Hoodies</button>
+        <button class="filter-btn">Jackets</button>
+        <button class="filter-btn">Tees</button>
+        <button class="filter-btn">Sport</button>
+      </div>
+    </div>
+    <a class="view-all-link" href="#">View all →</a>
+  </div>
+  <div class="prod-grid">
+    <div class="prod-card">
+      <div class="prod-img p1">
+        <div class="prod-bg">
+          <svg viewBox="0 0 180 100" width="70%" fill="none"><ellipse cx="90" cy="88" rx="82" ry="8" fill="rgba(44,34,24,.15)"/><path d="M18 80 Q28 88 90 88 Q152 88 162 80 Q167 72 158 68 L108 66 Q90 76 72 66 L22 68 Q13 72 18 80Z" fill="#2C2218"/><path d="M22 68 Q36 44 72 38 Q85 35 90 36 L108 40 L158 60 Q150 68 108 66 Q90 76 72 66Z" fill="#C17B50"/><path d="M22 68 Q20 56 36 48 Q50 42 72 38 Q64 54 65 66Z" fill="#A0623A"/><path d="M72 38 Q90 35 108 40 L118 58 Q100 55 82 58 Q70 56 67 60Z" fill="#D4956E"/><line x1="72" y1="43" x2="106" y2="41" stroke="white" stroke-width="1.2" opacity=".6"/><line x1="70" y1="52" x2="108" y2="49" stroke="white" stroke-width="1.2" opacity=".6"/><text x="92" y="64" font-family="Georgia,serif" font-size="12" font-style="italic" fill="rgba(44,34,24,.3)" text-anchor="middle">N</text></svg>
+        </div>
+        <span class="prod-badge new">New</span>
+        <span class="prod-quick">Quick add +</span>
+      </div>
+      <p class="prod-type">Footwear</p>
+      <h3 class="prod-name">Terra Runner Pro</h3>
+      <div class="prod-price"><span class="price-now">R 2,499</span></div>
+      <div class="prod-colors"><span class="dot" style="background:#C17B50"></span><span class="dot" style="background:#2C2218"></span><span class="dot" style="background:#7B9E87"></span></div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-img p2">
+        <div class="prod-bg">
+          <svg viewBox="0 0 160 180" width="55%" fill="none"><path d="M40 40 L50 20 L80 28 L110 20 L120 40 L130 100 L130 170 L30 170 L30 100Z" fill="rgba(245,240,232,.5)"/><path d="M30 100 L10 50 L40 40" stroke="rgba(245,240,232,.5)" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M130 100 L150 50 L120 40" stroke="rgba(245,240,232,.5)" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="55" y="95" width="50" height="5" rx="2.5" fill="rgba(245,240,232,.3)"/><text x="80" y="140" font-family="Georgia,serif" font-size="22" font-style="italic" fill="rgba(245,240,232,.25)" text-anchor="middle">N</text></svg>
+        </div>
+        <span class="prod-badge new">New</span>
+        <span class="prod-quick">Quick add +</span>
+      </div>
+      <p class="prod-type">Hoodie</p>
+      <h3 class="prod-name">Forest Fleece Hoodie</h3>
+      <div class="prod-price"><span class="price-now">R 1,299</span></div>
+      <div class="prod-colors"><span class="dot" style="background:#3D5A3E"></span><span class="dot" style="background:#2C2218"></span><span class="dot" style="background:#D4B896"></span></div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-img p3">
+        <div class="prod-bg">
+          <svg viewBox="0 0 160 180" width="55%" fill="none"><path d="M30 40 L20 36 L10 70 L40 80 L40 170 L120 170 L120 80 L150 70 L140 36 L130 40 L110 20 L80 30 L50 20Z" fill="rgba(245,240,232,.4)"/><path d="M80 30 L80 170" stroke="rgba(245,240,232,.12)" stroke-width="2"/><rect x="65" y="55" width="30" height="40" rx="4" fill="rgba(245,240,232,.08)" stroke="rgba(245,240,232,.2)" stroke-width="1"/></svg>
+        </div>
+        <span class="prod-badge">Popular</span>
+        <span class="prod-quick">Quick add +</span>
+      </div>
+      <p class="prod-type">Jacket</p>
+      <h3 class="prod-name">Bark Trail Jacket</h3>
+      <div class="prod-price"><span class="price-now">R 2,199</span></div>
+      <div class="prod-colors"><span class="dot" style="background:#2C2218"></span><span class="dot" style="background:#3D5A3E"></span></div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-img p4">
+        <div class="prod-bg">
+          <svg viewBox="0 0 160 160" width="55%" fill="none"><path d="M40 20 L120 20 L130 60 L110 160 L50 160 L30 60Z" fill="rgba(245,240,232,.5)"/><path d="M40 20 L120 20" stroke="rgba(245,240,232,.5)" stroke-width="5" stroke-linecap="round"/><rect x="55" y="85" width="50" height="5" rx="2.5" fill="rgba(245,240,232,.3)"/><text x="80" y="55" font-family="Georgia,serif" font-size="24" font-style="italic" fill="rgba(245,240,232,.35)" text-anchor="middle">N</text></svg>
+        </div>
+        <span class="prod-badge sale">Sale</span>
+        <span class="prod-quick">Quick add +</span>
+      </div>
+      <p class="prod-type">T-Shirt</p>
+      <h3 class="prod-name">Clay Logo Tee</h3>
+      <div class="prod-price"><span class="price-now">R 499</span><span class="price-old">R 699</span></div>
+      <div class="prod-colors"><span class="dot" style="background:#C17B50"></span><span class="dot" style="background:#F5F0E8;border-color:rgba(44,34,24,.25)"></span><span class="dot" style="background:#2C2218"></span><span class="dot" style="background:#3D5A3E"></span></div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-img p5">
+        <div class="prod-bg">
+          <svg viewBox="0 0 180 100" width="72%" fill="none"><ellipse cx="90" cy="88" rx="82" ry="8" fill="rgba(44,34,24,.15)"/><path d="M18 80 Q28 88 90 88 Q152 88 162 80 Q167 72 158 68 L108 66 Q90 76 72 66 L22 68 Q13 72 18 80Z" fill="#1e3a1f"/><path d="M22 68 Q36 36 72 28 Q85 24 90 25 L108 29 L158 55 Q148 66 108 66 Q90 76 72 66Z" fill="#7B9E87"/><path d="M22 68 Q18 50 38 40 Q52 34 72 28 Q62 48 63 66Z" fill="#5D8063"/><path d="M72 28 Q90 24 108 29 L120 52 Q100 48 82 51 Q68 50 65 55Z" fill="#96BAA0"/><line x1="72" y1="33" x2="106" y2="31" stroke="white" stroke-width="1.2" opacity=".55"/><line x1="70" y1="43" x2="108" y2="40" stroke="white" stroke-width="1.2" opacity=".55"/></svg>
+        </div>
+        <span class="prod-badge new">New</span>
+        <span class="prod-quick">Quick add +</span>
+      </div>
+      <p class="prod-type">Sport Footwear</p>
+      <h3 class="prod-name">Moss Speed Trainer</h3>
+      <div class="prod-price"><span class="price-now">R 1,899</span></div>
+      <div class="prod-colors"><span class="dot" style="background:#3D5A3E"></span><span class="dot" style="background:#7B9E87"></span></div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-img p6">
+        <div class="prod-bg">
+          <svg viewBox="0 0 160 180" width="55%" fill="none"><path d="M30 70 Q80 20 130 70 L125 170 L35 170Z" fill="rgba(245,240,232,.45)"/><line x1="80" y1="30" x2="80" y2="170" stroke="rgba(245,240,232,.15)" stroke-width="1.5"/><path d="M42 90 Q80 60 118 90" stroke="rgba(245,240,232,.3)" stroke-width="1.5" fill="none"/><text x="80" y="130" font-family="Georgia,serif" font-size="26" font-style="italic" fill="rgba(245,240,232,.35)" text-anchor="middle">N</text></svg>
+        </div>
+        <span class="prod-badge">Trending</span>
+        <span class="prod-quick">Quick add +</span>
+      </div>
+      <p class="prod-type">Sporting Wear</p>
+      <h3 class="prod-name">Sand Sport Vest</h3>
+      <div class="prod-price"><span class="price-now">R 799</span></div>
+      <div class="prod-colors"><span class="dot" style="background:#D4B896"></span><span class="dot" style="background:#C17B50"></span><span class="dot" style="background:#3D5A3E"></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="feature-strip" style="padding:5rem 3rem">
+  <p class="section-label" style="color:var(--clay)">Why Natural</p>
+  <div class="feat-grid">
+    <div class="feat-item">
+      <div class="feat-num">100%</div>
+      <h3 class="feat-title">Earth-conscious materials</h3>
+      <p class="feat-desc">Every piece crafted with intention — natural fibres, responsible processes, lasting quality.</p>
+    </div>
+    <div class="feat-item">
+      <div class="feat-num">2k+</div>
+      <h3 class="feat-title">Community members</h3>
+      <p class="feat-desc">A growing tribe of people who believe clothing should connect you to the world, not numb it.</p>
+    </div>
+    <div class="feat-item">
+      <div class="feat-num">5★</div>
+      <h3 class="feat-title">Rated by real wearers</h3>
+      <p class="feat-desc">Designed on the ground, tested in the real world. No guesswork — only what actually works.</p>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--cream);padding:6rem 3rem">
+  <div class="story">
+    <div class="story-visual">
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
+        <svg viewBox="0 0 300 420" width="80%" fill="none">
+          <circle cx="150" cy="120" r="80" fill="rgba(193,123,80,.2)"/>
+          <circle cx="100" cy="200" r="55" fill="rgba(61,90,62,.25)"/>
+          <circle cx="195" cy="270" r="70" fill="rgba(44,34,24,.2)"/>
+          <text x="150" y="135" font-family="'Playfair Display',serif" font-size="68" font-weight="900" font-style="italic" fill="rgba(245,240,232,.18)" text-anchor="middle">N</text>
+          <text x="150" y="390" font-family="'Playfair Display',serif" font-size="16" font-style="italic" fill="rgba(245,240,232,.45)" text-anchor="middle">Natural · Est. 2024</text>
+        </svg>
+      </div>
+      <div class="story-overlay">
+        <p class="story-quote">"Rooted in the earth.<br>Built for the journey."</p>
+      </div>
+    </div>
+    <div>
+      <p class="section-label">Our story</p>
+      <h2 class="section-title">Born from the <em style="font-family:'Playfair Display',serif">land we walk.</em></h2>
+      <p class="story-text">Natural started with a simple belief: what you wear should honour where you come from. We design every shoe, jacket, and tee to move with your body and respect the ground beneath you.</p>
+      <p class="story-text">From the trails of the Drakensberg to the streets of Johannesburg, Natural is built for South Africans who refuse to choose between performance and identity.</p>
+      <div class="story-stats">
+        <div class="stat-box"><div class="stat-num">86+</div><div class="stat-label">Unique styles</div></div>
+        <div class="stat-box"><div class="stat-num">4.9</div><div class="stat-label">Average rating</div></div>
+        <div class="stat-box"><div class="stat-num">Free</div><div class="stat-label">Returns always</div></div>
+        <div class="stat-box"><div class="stat-num">ZA</div><div class="stat-label">Proudly local</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <p class="section-label">What people say</p>
+  <h2 class="section-title">Real wearers, <em style="font-family:'Playfair Display',serif">real feedback.</em></h2>
+  <div class="test-grid">
+    <div class="test-card">
+      <div class="stars">★★★★★</div>
+      <p class="test-text">"The Terra Runner is the most comfortable shoe I've owned. Wore them on a 10km trail in the Berg — flawless."</p>
+      <p class="test-author">— Lerato M., Johannesburg</p>
+    </div>
+    <div class="test-card">
+      <div class="stars">★★★★★</div>
+      <p class="test-text">"The Forest Fleece Hoodie is now a daily essential. The quality feels premium without the crazy price tag."</p>
+      <p class="test-author">— Sipho K., Cape Town</p>
+    </div>
+    <div class="test-card">
+      <div class="stars">★★★★★</div>
+      <p class="test-text">"Finally a brand that gets South African style. Wearing the Clay Tee everywhere. The fit is perfect."</p>
+      <p class="test-author">— Amahle D., Durban</p>
+    </div>
+  </div>
+</section>
+
+<div class="newsletter">
+  <h2 class="nl-title">Join the Natural movement.</h2>
+  <p class="nl-sub">New drops, stories from the trail, and early access — straight to your inbox.</p>
+  <div class="nl-form">
+    <input class="nl-input" type="email" placeholder="your@email.com" id="nlEmail">
+    <button class="nl-btn" id="nlBtn">Subscribe</button>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-grid">
+    <div>
+      <p class="foot-brand">Natural</p>
+      <p class="foot-tagline">Clothing and footwear rooted<br>in the land. Made to move.</p>
+    </div>
+    <div>
+      <p class="foot-heading">Shop</p>
+      <ul class="foot-links">
+        <li><a href="#">Shoes</a></li>
+        <li><a href="#">Hoodies</a></li>
+        <li><a href="#">Jackets</a></li>
+        <li><a href="#">T-Shirts</a></li>
+        <li><a href="#">Sporting Wear</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="foot-heading">Info</p>
+      <ul class="foot-links">
+        <li><a href="#">About us</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Size guide</a></li>
+        <li><a href="#">Journal</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="foot-heading">Support</p>
+      <ul class="foot-links">
+        <li><a href="#">Shipping &amp; returns</a></li>
+        <li><a href="#">Track order</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Contact us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 Natural. All rights reserved.</span>
+    <span>Made in South Africa</span>
+  </div>
+</footer>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px'});
+(function animRing(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing)})();
+document.querySelectorAll('button,a,.prod-card,.cat-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>cursor.classList.add('big'));
+  el.addEventListener('mouseleave',()=>cursor.classList.remove('big'));
+});
+
+// Nav scroll
+window.addEventListener('scroll',()=>{
+  document.getElementById('mainNav').classList.toggle('scrolled',scrollY>60);
+});
+
+// Filter buttons
+document.querySelectorAll('.filter-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+
+// Newsletter
+document.getElementById('nlBtn').addEventListener('click',()=>{
+  const input = document.getElementById('nlEmail');
+  if(input.value && input.value.includes('@')){
+    input.value='';
+    input.placeholder='Thanks for joining Natural!';
+    document.getElementById('nlBtn').textContent='Joined!';
+  }
+});
+</script>
+</body>
+</html>
